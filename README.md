@@ -1,3 +1,22 @@
+<p align="center">
+  <a href="https://github.com/codx-junior/codx-junior-traefik-ai-bot-honeypot">
+    <img src="assets/readme-main-image.jpg" alt="Traefik AI Bot Honeypot — Trap and Redirect AI Scrapers with Traefik" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/codx-junior/codx-junior-traefik-ai-bot-honeypot/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/codx-junior/codx-junior-traefik-ai-bot-honeypot/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI status">
+  </a>
+  <img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.22+">
+  <img src="https://img.shields.io/badge/Node-24%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24+">
+  <a href="https://plugins.traefik.io/">
+    <img src="https://img.shields.io/badge/Traefik-v3_plugin-24A1C1?style=flat-square&logo=traefikproxy&logoColor=white" alt="Traefik v3 plugin">
+  </a>
+  <img src="https://img.shields.io/badge/status-experimental-E6A100?style=flat-square" alt="Status: experimental">
+  <img src="https://img.shields.io/badge/license-TBD-lightgrey?style=flat-square" alt="License: TBD">
+</p>
+
 # Agent Canary
 
 An edge honeypot for bot and AI-agent traffic, implemented as a Traefik
@@ -47,6 +66,8 @@ design and monetization discussion is in
 | [traps.go](traps.go) | Built-in trap catalog and safe fake payloads |
 | [agentcanary_test.go](agentcanary_test.go) | Go unit tests for matching, token signing and responses |
 | [collector/](collector/) | Dependency-free Node.js callback collector |
+| [assets/readme-main-image.jpg](assets/readme-main-image.jpg) | README banner |
+| [assets/codx-junior-honeypot-logo.jpg](assets/codx-junior-honeypot-logo.jpg) | Project mark |
 | [examples/local/](examples/local/) | Docker Compose demo with Traefik, collector and origin |
 | [examples/codx-cloud/](examples/codx-cloud/) | Overlay route template for the codx-junior-cloud edge |
 | [docs/DESIGN.md](docs/DESIGN.md) | Concept, detection model, monetization, rollout and open questions |
@@ -143,3 +164,11 @@ increases legal and safety exposure. It is discussed, not enabled, in
    collector/dashboard?
 
 These are expanded in [docs/DESIGN.md](docs/DESIGN.md#11-open-questions).
+
+---
+
+<p align="center">
+  <a href="https://github.com/codx-junior">
+    <img src="assets/codx-junior-honeypot-logo.jpg" alt="Traefik AI Bot Honeypot project mark" width="220">
+  </a>
+</p>
