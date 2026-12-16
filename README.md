@@ -5,9 +5,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/codx-junior/codx-junior-traefik-ai-bot-honeypot/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/codx-junior/codx-junior-traefik-ai-bot-honeypot/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI" alt="CI status">
-  </a>
   <img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.22+">
   <img src="https://img.shields.io/badge/Node-24%2B-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24+">
   <a href="https://plugins.traefik.io/">
