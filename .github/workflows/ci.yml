@@ -1,0 +1,61 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - name: Format check
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test ./...
+
+  collector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Test collector
+        run: node --test collector/test/*.test.mjs
+
+  traefik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start local Traefik stack
+        run: docker compose -f examples/local/compose.yaml up -d
+      - name: Wait for the edge
+        run: |
+          for _ in $(seq 1 60); do
+            if curl -fsS -o /dev/null -H 'Host: demo.localhost' http://127.0.0.1:18080/; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Traefik did not become ready" >&2
+          docker compose -f examples/local/compose.yaml logs
+          exit 1
+      - name: Run end-to-end check
+        run: ./examples/local/demo.sh
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose -f examples/local/compose.yaml logs
+      - name: Stop stack
+        if: always()
+        run: docker compose -f examples/local/compose.yaml down -v

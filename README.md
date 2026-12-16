@@ -67,6 +67,7 @@ design and monetization discussion is in
 | [assets/codx-junior-honeypot-logo.jpg](assets/codx-junior-honeypot-logo.jpg) | Project mark |
 | [examples/local/](examples/local/) | Docker Compose demo with Traefik, collector and origin |
 | [examples/codx-cloud/](examples/codx-cloud/) | Overlay route template for the codx-junior-cloud edge |
+| [.github/workflows/ci.yml](.github/workflows/ci.yml) | Go, collector and Traefik end-to-end CI |
 | [docs/DESIGN.md](docs/DESIGN.md) | Concept, detection model, monetization, rollout and open questions |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | Configuration reference, token protocol and Traefik/cloud integration options |
 | [docs/CLOUD.md](docs/CLOUD.md) | Trial runbook for the codx-junior-cloud Traefik edge |
