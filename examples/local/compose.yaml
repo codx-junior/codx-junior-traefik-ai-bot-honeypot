@@ -1,0 +1,40 @@
+name: agent-canary-demo
+
+services:
+  traefik:
+    image: traefik:v3.7.17
+    command:
+      - --configFile=/etc/traefik/traefik.yml
+    ports:
+      - "18080:8080"
+    volumes:
+      - ./traefik-static.yaml:/etc/traefik/traefik.yml:ro
+      - ./routes:/etc/traefik/routes:ro
+      - ../..:/plugins-local/src/github.com/codx-junior/codx-junior-traefik-ai-bot-honeypot:ro
+    depends_on:
+      - collector
+      - backend
+
+  collector:
+    image: node:24-alpine
+    working_dir: /collector
+    command:
+      - node
+      - server.mjs
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8790"
+      CANARY_SIGNING_SECRET: local-dev-secret-change-me-0123456789
+      CANARY_ADMIN_TOKEN: local-admin-token
+      CANARY_LOG: /tmp/callbacks.jsonl
+    ports:
+      - "127.0.0.1:18790:8790"
+    volumes:
+      - ../../collector:/collector:ro
+    expose:
+      - "8790"
+
+  backend:
+    image: traefik/whoami:v1.10
+    expose:
+      - "80"

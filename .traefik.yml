@@ -1,0 +1,6 @@
+displayName: Agent Canary
+type: middleware
+import: github.com/codx-junior/codx-junior-traefik-ai-bot-honeypot
+summary: Serve decoy secrets to scanners and optionally emit signed canary callbacks to identify agents that follow instructions.
+testData:
+  mode: decoy

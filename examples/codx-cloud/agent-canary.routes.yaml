@@ -1,0 +1,58 @@
+# Overlay file for the codx-cloud-engine Traefik edge.
+#
+# Copy to the file-provider route directory as agent-canary.yaml. The engine
+# rewrites its own cj-cloud.yaml; this file is independent and should not be
+# overwritten. Adjust the target host, canary host, collector URL and signing
+# secret for the deployment.
+#
+# The trap router intentionally matches only the paths handled by the plugin.
+# Normal requests for the same host continue to use the engine router.
+http:
+  routers:
+    agent-canary-trap-site:
+      rule: >-
+        Host(`website.vm.codx-junior.ai`) &&
+        PathRegexp(`(?i)(^|/)\.env(\.(local|production|prod|development|dev|staging|test|backup|bak|old|save))?$|(^|/)\.git/config$|(^|/)(\.aws|aws)/credentials$|(^|/)wp-config\.php(\.(bak|old|save|txt|swp))?$|(^|/)phpinfo\.php$|^/server-(status|info)$|^/actuator/env(/.*)?$`)
+      entryPoints:
+        - websecure
+      service: noop@internal
+      middlewares:
+        - agent-canary
+      priority: 5000
+      tls:
+        certResolver: myresolver
+
+    agent-canary-callback:
+      rule: "Host(`canary.vm.codx-junior.ai`) && PathPrefix(`/hit/`)"
+      entryPoints:
+        - websecure
+      service: agent-canary-collector
+      middlewares:
+        - agent-canary-rate-limit
+      priority: 5000
+      tls:
+        certResolver: myresolver
+
+  services:
+    agent-canary-collector:
+      loadBalancer:
+        servers:
+          - url: http://10.201.0.1:18790
+
+  middlewares:
+    agent-canary:
+      plugin:
+        agent-canary:
+          mode: canary
+          callbackBaseURL: https://canary.vm.codx-junior.ai/hit
+          signingSecret: REPLACE_WITH_SIGNING_SECRET
+          tokenTTLSeconds: 86400
+
+    agent-canary-rate-limit:
+      rateLimit:
+        average: 20
+        burst: 40
+        period: 1s
+        sourceCriterion:
+          ipStrategy:
+            depth: 1

@@ -1,0 +1,6 @@
+# Add under the top-level `experimental` key of the Traefik static config.
+# The plugin source must be mounted under the matching plugins-local path.
+experimental:
+  localPlugins:
+    agent-canary:
+      moduleName: github.com/codx-junior/codx-junior-traefik-ai-bot-honeypot

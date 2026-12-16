@@ -1,0 +1,36 @@
+# Overlay: a separate file-provider document that adds the honeypot to the
+# server router above without editing the engine-generated file.
+http:
+  routers:
+    agent-canary-trap-cj-server-1:
+      rule: >-
+        Host(`demo.localhost`) &&
+        PathRegexp(`(?i)(^|/)\.env(\.(local|production|prod|development|dev|staging|test|backup|bak|old|save))?$|(^|/)\.git/config$|(^|/)(\.aws|aws)/credentials$|(^|/)wp-config\.php(\.(bak|old|save|txt|swp))?$|(^|/)phpinfo\.php$|^/server-(status|info)$|^/actuator/env(/.*)?$`)
+      entryPoints:
+        - web
+      service: noop@internal
+      middlewares:
+        - agent-canary
+      priority: 5000
+
+    agent-canary-callback:
+      rule: "Host(`canary.localhost`) && PathPrefix(`/hit/`)"
+      entryPoints:
+        - web
+      service: agent-canary-collector
+      priority: 5000
+
+  services:
+    agent-canary-collector:
+      loadBalancer:
+        servers:
+          - url: http://collector:8790
+
+  middlewares:
+    agent-canary:
+      plugin:
+        agent-canary:
+          mode: canary
+          callbackBaseURL: http://canary.localhost:18080/hit
+          signingSecret: local-dev-secret-change-me-0123456789
+          tokenTTLSeconds: 86400
